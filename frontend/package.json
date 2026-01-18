@@ -1,0 +1,24 @@
+{
+  "name": "hifdh-group-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --port 3000",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "^3.14.0",
+    "vue": "^3.5.0",
+    "@nuxtjs/tailwindcss": "^6.12.0",
+    "@pinia/nuxt": "^0.5.0",
+    "pinia": "^2.2.0",
+    "lucide-vue-next": "^0.462.0"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "^1.5.0",
+    "typescript": "^5.0.0"
+  }
+}
