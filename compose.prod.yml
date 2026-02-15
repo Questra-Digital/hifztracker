@@ -1,0 +1,3 @@
+include:
+  - "./frontend/compose.yml"
+  - "./backend/compose.yml"

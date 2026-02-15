@@ -18,23 +18,18 @@ FROM base AS build
 # Copy all source files and build the Nuxt application
 WORKDIR /src
 COPY . .
-RUN npx nuxi cleanup && npm run build
+RUN npx nuxi cleanup && npm run generate
 
-FROM node:24.12-alpine3.23 AS production
+FROM nginx:alpine AS production
 
-WORKDIR /app
+# Copy custom nginx config
+COPY nginx.conf /etc/nginx/nginx.conf
 
-# Set environment variables for production
-ENV NODE_ENV=production
-ENV HOST=0.0.0.0
-ENV PORT=3000
+# Copy the static files from the build stage
+COPY --from=build /src/.output/public /usr/share/nginx/html
 
-# Nuxt 3+ uses Nitro to bundle everything into the .output directory.
-# Copy ONLY the .output folder to keep the image lightweight.
-COPY --from=build /src/.output /app/.output
+# Expose port 80
+EXPOSE 80
 
-# Nuxt typically exposes port 3000
-EXPOSE 3000
-
-# Run the standalone Nitro server (no npm/node_modules needed here)
-CMD ["node", ".output/server/index.mjs"]
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

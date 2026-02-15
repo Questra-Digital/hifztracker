@@ -1,6 +1,5 @@
 services:
   backend:
-    container_name: fastapi-dev
     build:
       context: .
       dockerfile: Dockerfile

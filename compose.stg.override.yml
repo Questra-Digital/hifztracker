@@ -1,9 +1,9 @@
 services:
   backend:
     ports: !override
-      - "5469:5000"
+      - "5471:5000"
   frontend:
     build:
       target: production
     ports: !override
-      - "5468:3000"
+      - "5470:80"

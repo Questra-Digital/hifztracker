@@ -14,3 +14,4 @@ vite.config.ts.*
 # Local env files
 .env
 .env.*
+!.env.example
